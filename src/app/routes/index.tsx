@@ -118,6 +118,29 @@ const IndexComponent: React.FC = () => {
 
         </div>
 
+        <section aria-labelledby="journey-heading" className="rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-950/35 via-slate-900/80 to-slate-950 p-4 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p className="text-[11px] font-mono font-bold uppercase tracking-[0.18em] text-cyan-300">A calm place to start</p>
+              <h2 id="journey-heading" className="mt-1 text-lg font-bold text-slate-100">Learn by making, one visible step at a time.</h2>
+            </div>
+            <span className="rounded-full border border-cyan-400/20 bg-slate-950/50 px-3 py-1 text-[11px] text-slate-300">No account needed</span>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[
+              ['01', 'Choose a game', 'Pick a story that sounds fun and preview the finished game first.'],
+              ['02', 'Change one idea', 'Follow a short lesson, edit the TODO, and run your code in the browser.'],
+              ['03', 'Share what you made', 'Use tests, hints, exports, and community feedback to keep going.'],
+            ].map(([number, title, description]) => (
+              <div key={number} className="rounded-xl border border-slate-800/80 bg-slate-950/50 p-3">
+                <span className="font-mono text-xs font-bold text-cyan-400">{number}</span>
+                <h3 className="mt-2 text-sm font-bold text-slate-100">{title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-slate-400">{description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Section: Select Arcade Game Engine */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">

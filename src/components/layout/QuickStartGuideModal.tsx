@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Play, Code2, Terminal, BookOpen, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface GuideStep {
@@ -37,6 +37,19 @@ interface QuickStartGuideModalProps {
 
 export const QuickStartGuideModal: React.FC<QuickStartGuideModalProps> = ({ isOpen, onClose }) => {
   const [currentStep, setCurrentStep] = useState(0);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setCurrentStep(0);
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -57,11 +70,11 @@ export const QuickStartGuideModal: React.FC<QuickStartGuideModalProps> = ({ isOp
   const step = steps[currentStep];
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="max-h-[calc(100dvh-2rem)] w-full max-w-lg bg-slate-900 border border-cyan-500/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm animate-in fade-in duration-200" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <div role="dialog" aria-modal="true" aria-labelledby="quick-start-title" className="max-h-[calc(100dvh-2rem)] w-full max-w-lg bg-slate-900 border border-cyan-500/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-          <h2 className="text-sm font-bold text-slate-100 font-mono tracking-wider">QUICK START GUIDE ({currentStep + 1}/{steps.length})</h2>
-          <button onClick={onClose} className="p-1 text-slate-400 hover:text-slate-100 transition-colors">
+          <h2 id="quick-start-title" className="text-sm font-bold text-slate-100 font-mono tracking-wider">QUICK START GUIDE ({currentStep + 1}/{steps.length})</h2>
+          <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close quick start guide" className="rounded-md p-1 text-slate-400 hover:text-slate-100 focus-visible:outline-2 focus-visible:outline-cyan-400 transition-colors">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -90,7 +103,7 @@ export const QuickStartGuideModal: React.FC<QuickStartGuideModalProps> = ({ isOp
           
           <div className="flex gap-1">
             {steps.map((_, i) => (
-              <div key={i} className={`w-2 h-2 rounded-full ${i === currentStep ? 'bg-cyan-400' : 'bg-slate-700'}`} />
+              <div key={i} aria-hidden="true" className={`w-2 h-2 rounded-full ${i === currentStep ? 'bg-cyan-400' : 'bg-slate-700'}`} />
             ))}
           </div>
 

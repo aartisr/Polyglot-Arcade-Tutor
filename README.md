@@ -1,130 +1,151 @@
-# PolyGlot Arcade Tutor 🎮
+# PolyGlot Arcade Tutor
 
-[Open the live tutor](https://pat.pcssiirobotics.org/) · [Browse the lesson guide](https://pat.pcssiirobotics.org/discover/) · [Read GitHub Pages docs](https://aartisr.github.io/Polyglot-Arcade-Tutor/) · [Visit the Wiki](https://github.com/aartisr/Polyglot-Arcade-Tutor/wiki)
+Learn programming by making small games you can play, inspect, remix, and share.
 
-**Learn to build a game, one small step at a time.** PolyGlot Arcade Tutor is a browser based coding playground made for the **Hack Club Haven game jam hosted by [PCSS II Robotics Club](https://pcssiirobotics.org/)** on **November 14–15, 2026**. The jam welcomes teens, including people who have never coded before. This project is my way of making that invitation real: open a lesson, change a few lines, see what happens, and keep building with friends.
+[![Try the live tutor](https://img.shields.io/badge/Try%20the%20live%20tutor-00d9ff?style=for-the-badge&logo=googlechrome&logoColor=07111f)](https://pat.pcssiirobotics.org/)
+[![Build](https://img.shields.io/badge/build-Vite%20%2B%20React-646cff?style=flat-square&logo=vite&logoColor=white)](https://github.com/aartisr/Polyglot-Arcade-Tutor)
+[![TypeScript](https://img.shields.io/badge/TypeScript-first-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-<details>
-<summary>A note from the author</summary>
+PolyGlot Arcade Tutor is an open-source, browser-based coding studio for curious beginners, supportive mentors, classrooms, clubs, and game-jam teams. It turns programming concepts into short, visible experiments: read a challenge, edit a few lines, run the game, inspect the result, and try again.
 
+No setup is required to try the lessons. The live app works in a modern browser, and the core learning experience remains useful even when shared Firebase features are not configured.
 
-When I read the Haven invitation, the line that stayed with me was the answer to “What if I don’t know how to code?”: **“we’ll teach you there!”** I wanted this repo to help deliver on that promise. A first time maker should be able to find a starting point without feeling lost, and a more experienced maker should have room to experiment and help someone else.
+## Start here
 
-That is why I made PolyGlot Arcade Tutor. It turns game programming ideas into short, visible steps. You can build a dungeon crawler or a space shooter, compare the same idea in three languages, and learn with a teammate beside you. My hope is that someone who arrives thinking “I can’t make a game” leaves with a small game they helped create and the confidence to keep going.
-
-If you use this at the jam, please share what you changed, explain one idea to another participant, and make space for a beginner on your team. The best outcome is more young people feeling that they belong in a creative coding community.
-
-— [Aarti S Ravikumar](https://ai-aarti.com/)
-
-</details>
-
-## What is in this repo?
-
-| Part | What it does |
+| I want to… | Go to… |
 | --- | --- |
-| **Neon Dungeon: Rogue Crawler** | A four step path through drawing a player, movement, collisions, and a complete dungeon game. |
-| **Cyber Invaders: Space Grid** | A four step path through a retro space shooter with movement, lasers, enemies, and defenses. |
-| **Lesson + editor + canvas** | Read the task, edit starter code, run the canvas, and inspect console output in one workspace. |
-| **Three language views** | Compare JavaScript, Python, and Java examples for the same game concepts. |
-| **Hints and lesson checks** | Get unstuck and use **Run Tests** to check the code for each step. |
-| **Community features** | Share a progress card and explore co-op, duels, scores, and achievements when the connected Firebase services are configured. |
+| Try a finished game | [Open the live tutor](https://pat.pcssiirobotics.org/) → **Play game** |
+| Learn by changing code | [Open the live tutor](https://pat.pcssiirobotics.org/) → **Start learning** |
+| Browse lessons without launching the app | [Lesson guide](https://pat.pcssiirobotics.org/discover/) |
+| Run the project locally | [Local setup](#run-it-locally) |
+| Add a new game or lesson | [Contributor guide](CONTRIBUTING.md) |
+| Ask a question or propose an idea | [GitHub Discussions](https://github.com/aartisr/Polyglot-Arcade-Tutor/discussions) |
 
-**How the language views work:** JavaScript code runs in the browser canvas. Python and Java are learning views with a simulated game preview; this app does not compile or execute Python or Java source. Their lesson checks inspect the code you write. You do **not** need to install Python or Java to try the lessons.
+## A gentle first five minutes
 
-## Try it locally
+1. Pick a game and choose **Start learning**.
+2. Read the goal and find the `TODO` in the editor.
+3. Change one small thing, then choose **Run Canvas** or press `Ctrl/Cmd + Enter`.
+4. Choose **Run Tests**. A failed check is feedback, not a dead end.
+5. Use **Stuck on a TODO?** for hints, then move to the next step when you are ready.
 
-You need [Node.js 22.12 or newer](https://nodejs.org/en/download), [Bun](https://bun.sh/), and a modern browser. The project commands use a compatible Node found on your `PATH`, even if an older nvm version comes first. With nvm, `nvm install && nvm use` selects the project version from `.nvmrc` for the current terminal. Run `bun run check:node` to see the Node executable that the project will use.
+At the end of a path, you can play the completed reference game, download a standalone playable HTML file, or download your current source code. Your progress and editor state are stored locally for a low-friction, privacy-friendly start.
 
-1. Download or clone this repository and open a terminal in its folder.
-2. Install dependencies:
+## What you can learn
 
-   ```bash
-   bun install
-   ```
+- **Neon Dungeon** — draw a hero, add movement, handle collisions, and build a complete rogue crawler.
+- **Cyber Invaders** — create a space shooter with movement, lasers, enemies, and defenses.
+- **Arena Survivor** and **Cozy Garden** — explore additional lesson paths and the game-definition format.
+- **JavaScript, Python, and Java views** — compare the same idea across languages. JavaScript runs in the browser; Python and Java are guided learning views with simulated previews and code-aware lesson checks.
+- **Real tools for real learning** — hints, tests, console output, downloadable code, touch controls, keyboard shortcuts, achievements, and optional community features.
 
-3. Start the app:
+## Why this project exists
 
-   ```bash
-   bun run dev
-   ```
+The project is designed around a simple promise: a first-time maker should be able to find a starting point without feeling lost, while an experienced maker should have room to remix the lesson and help someone else.
 
-4. Open **http://localhost:3000** in your browser.
+That makes this a good fit for:
 
-The repository includes a Firebase client configuration, so the interface can start without creating an `.env` file. Shared features such as leaderboards, profiles, and co-op depend on access to a working Firebase project and its rules. The core lessons are the easiest place to begin.
+- **Game jams:** use the first step as a group warm-up, then let teams remix the story, art, rules, and controls.
+- **Mentors:** ask learners to predict what a change will do before they run it.
+- **Classrooms and clubs:** use one short path per session and compare how different languages express the same idea.
+- **Self-directed learners:** work at your own pace, keep the app installed as a PWA, and export what you make.
 
-## Your first five minutes
+## Run it locally
 
-1. On the home screen, choose **Play game** to try the completed version immediately, or **Start learning** to begin its lessons.
-2. Read **Step 1** in the lesson panel. Look for the `TODO` comments in the code editor.
-3. Choose **JavaScript** to see your edits run on the canvas. Add or change a little code, then select **Run Canvas** (or press **Ctrl/Cmd + Enter**).
-4. Select **Run Tests** to check the lesson. If a check fails, read its hint and try again.
-   If you do not know how to fill a `TODO`, use **Stuck on a TODO?** in the lesson panel to reveal one hint at a time or view a completed example. Viewing the example does not replace your editor code.
-5. Move to the next step. Use **Compare Languages** when you want to see how the idea looks in Python or Java.
+You need [Node.js 22.12+](https://nodejs.org/en/download), [Bun](https://bun.sh/), and a modern browser.
 
-At the final lesson, choose **Play game** to open the completed reference game. Choose **Download game** for a standalone `.html` file that opens in a browser and includes touch controls. This playable export uses the registered game engine. **Download my code** separately saves what is in your current editor as `.js`, `.py`, or `.java`; the playable export does not incorporate unfinished editor changes.
+```bash
+git clone https://github.com/aartisr/Polyglot-Arcade-Tutor.git
+cd PolyGlot-Arcade-Tutor
+bun install
+bun run dev
+```
 
-Tip: If you are new to coding, pair up. Have one person read the task aloud while the other changes the code, then switch roles after each step.
+Open [http://localhost:3000](http://localhost:3000). The project also works with the equivalent `npm` commands.
 
-## How this can help a community
-
-- **For a game jam:** Use Step 1 as a short group warmup. Then let teams choose a game path and remix its story, art, controls, or rules into their own project.
-- **For mentors:** Ask learners to predict what a change will do before they press Run. The canvas and lesson checks make it easier to talk through the result together.
-- **For clubs and classrooms:** Reuse the four step paths for weekly sessions. Participants can compare languages without needing three separate development setups.
-- **For contributors:** Add clearer hints, accessibility improvements, new lesson checks, or a new game engine so the next beginner has a smoother start.
-
-The repo is organized to support those contributions: lesson content lives in `src/data/`, game definitions in `src/games/`, registry validation in `src/services/GameRegistry.ts`, game logic in `src/engines/`, and the React interface in `src/components/` and `src/app/`.
-
-## Before sharing or deploying your own copy
-
-The checked in `firebase-applet-config.json` points to a specific Firebase project. **Use a Firebase project you control** for a community deployment, update that file with your project's client configuration, and review `firestore.rules` before inviting participants to use shared features. Avoid putting private keys or student information in the repository. For a quick local lesson demo, you can start with the steps above.
-
-### Deploy on Vercel
-
-Import this repository into Vercel with the project root as the Root Directory. `vercel.json` selects the Vite build, installs from the committed Bun lockfile, publishes `dist`, and rewrites lesson URLs to the app entry point. No server process or build environment variables are needed for the core lessons. Set up your own Firebase project and authorize the deployed domain in Firebase Authentication if you want sign-in and shared features. The committed lockfile uses the public npm registry; `.npmrc` is ignored so each developer can set local registry preferences.
-
-The `engines.node` range requires Node 22.12+ without pinning a major version, so Vercel can use its latest supported Node release. The development, build, and preview commands select a compatible Node locally before starting Vite.
-
-The production build generates `robots.txt`, `sitemap.xml`, `llms.txt`, and crawlable lesson guide pages from the game registry. Its canonical URL defaults to `https://pat.pcssiirobotics.org/`; set `PUBLIC_SITE_URL` during the build if you deploy your own copy on another domain. Submit that deployment's sitemap to your search engine webmaster tools after it is public.
-
-The adult-only production deployment for `pat.pcssiirobotics.org` uses Microsoft Clarity project `zafuff49tg`. The build adds its tracking script to the app and generated lesson guide pages only for the production Vercel deployment from this repository. Other deployments can opt in with their own `CLARITY_PROJECT_ID`; leave it unset for deployments intended for people under 18. Editor code and console output are masked from Clarity recordings.
-
-The official production build also uses the public PostHog project key for `https://us.i.posthog.com`. Other deployments can opt in with their own `POSTHOG_PROJECT_KEY` and `POSTHOG_HOST` build variables; both are required. The tracking script is added to the app and generated lesson guide pages and records page views, including in-app route changes. Interaction autocapture and PostHog session recording are disabled. Local and preview builds have no PostHog script by default.
-
-To check a code change before sharing it:
+Before opening a pull request:
 
 ```bash
 bun run lint
+bun run test:games
 bun run build
 ```
 
-The project is built with React, TypeScript, Vite, Monaco Editor, and Firebase. The app can also be installed as a progressive web app in supported browsers.
+The build generates the app plus crawlable lesson pages, `sitemap.xml`, `robots.txt`, and `llms.txt`. Set `PUBLIC_SITE_URL` when building a deployment on a domain other than the official site.
 
-**Made for Hack Club Haven, hosted by [PCSS II Robotics Club](https://pcssiirobotics.org/).** See you at the arcade.
+### Search and AI discovery after deployment
 
-## Cite this project
+The production build publishes a canonical homepage, a crawlable lesson hub, one stable URL per lesson, Open Graph and Twitter cards, JSON-LD for the web app/course/lessons, `robots.txt`, `sitemap.xml`, `llms.txt`, and `ai.txt`. After publishing your own deployment:
 
-**Ravikumar, A. S.** (2026). *PolyGlot Arcade Tutor* [Computer software]. [https://github.com/aartisr/Polyglot-Arcade-Tutor](https://github.com/aartisr/Polyglot-Arcade-Tutor). The machine-readable [CITATION.cff](CITATION.cff) provides the same author, live app, and source links for citation tools.
+1. Set `PUBLIC_SITE_URL` to the public HTTPS origin and rebuild.
+2. Verify the site in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+3. Submit `https://your-domain.example/sitemap.xml` in both consoles.
+4. Inspect the homepage and a lesson URL with each console's URL inspection tool.
+5. Share the canonical lesson URLs in relevant teaching communities and link the repository from your own profiles.
 
-## Add or remove a game
+Search engines and answer systems decide inclusion and ranking independently. Accurate, useful lesson content and genuine links from educators are more valuable than keyword repetition.
 
-Create a playable starter in one command:
+### Optional shared features
+
+The checked-in `firebase-applet-config.json` lets the interface start without an `.env` file. For a public fork, create and use a Firebase project you control, update that client configuration, and review `firestore.rules` before enabling profiles, leaderboards, co-op, or other shared features. Never commit private keys or sensitive learner data.
+
+For a Vercel deployment, import the repository with the project root as the root directory. `vercel.json` selects the Vite build and publishes `dist`. The core lessons need no server process or build-time secret.
+
+## Project map
+
+```text
+src/
+├── app/              Routes and screens
+├── components/       Reusable lesson, editor, preview, and community UI
+├── data/             Lesson content and generated game catalog
+├── engines/          Self-contained playable game engines
+├── games/            One-file game definitions and lesson paths
+├── services/         Registry, runners, exports, and collaboration services
+├── store/            Local workspace and progress state
+└── types/            Shared curriculum and game contracts
+scripts/
+├── new-game.mjs      Scaffold a complete starter game
+├── sync-games.mjs    Generate the game catalog
+└── verify-games.ts   Validate game definitions and exports
+```
+
+The architecture keeps curriculum, game definitions, engines, and interface components separate. That makes it possible to improve the learning experience without rewriting every game—and makes new games approachable for contributors.
+
+## Add a game
+
+Scaffold a complete starter in one command:
 
 ```bash
 npm run game:new -- comet-dash "Comet Dash"
 ```
 
-This creates `src/games/comet-dash.game.ts` with a working canvas game, one lesson, code examples in all three languages, touch controls, and a guide. Customize that one file to make its gameplay and curriculum distinct. A complete custom game can also be dropped into `src/games/` as a `*.game.ts` file with a default `GameDefinition` export. Examples include `neonDungeon.game.ts`, `cyberInvaders.game.ts`, `arenaSurvivor.game.ts`, and `cozyGarden.game.ts`.
+This creates a game definition with a working canvas game, a lesson, three language examples, touch controls, and a generated guide entry. Customize the file in `src/games/`, then run:
 
-`scripts/sync-games.mjs` generates the catalog from those files. The `dev`, `build`, `lint`, and `test:games` commands run it automatically. To remove a game, delete its `*.game.ts` file and run a normal command; no imports, routes, or chooser code need editing. Keep at least one game. Use optional `catalogOrder` to choose display order; the first game is the default. If you add a module while the dev server is already running, run `npm run sync:games` to refresh the catalog.
+```bash
+npm run test:games
+npm run lint
+npm run build
+```
 
-Run `npm run test:games`, `npm run lint`, and `npm run build` before shipping a new game.
+The catalog is synchronized automatically by development, lint, test, and build commands. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full contributor workflow and design principles.
 
-Keep each game card easy to scan: use a short title, a familiar genre, and a one-sentence tagline. The home page offers just **Play game** and **Start learning**; detailed rules stay in the game guide. The navigation switcher shows the current game, limits the menu height, and adds search once the catalog exceeds six games.
+## Community standards
 
-For runtime registration, call `gameRegistry.register(game)` and `gameRegistry.unregister(gameId)`. The registry validates required fields and prevents removing the last game. When the default game is removed, the next registered game becomes the default. The `useGameRegistry` hook updates selection views and moves the active workspace to a remaining game.
+This is a learning project. Please be kind, specific, and generous with context. Good contributions include clearer hints, accessibility improvements, new lesson checks, new language examples, better documentation, and new game engines.
 
-Python and Java remain simulated preview modes for every game; adding actual execution for either language requires a separate runner implementation.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before making a change.
+- Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+- Review [SECURITY.md](SECURITY.md) before reporting a vulnerability.
+- Use [GitHub Discussions](https://github.com/aartisr/Polyglot-Arcade-Tutor/discussions) for questions and teaching ideas.
 
-The playable HTML export packages the game's registered engine. Keep engine methods self-contained so they can be serialized into the file, or provide `standaloneHtml(difficulty)` on the game definition for an engine that needs external helpers. The export does not package the editor's source code; use **Download my code** for that file.
+## Acknowledgements and citation
+
+Made for Hack Club Haven, hosted by [PCSS II Robotics Club](https://pcssiirobotics.org/).
+
+If this project helps a class, club, workshop, or research project, please cite it using [CITATION.cff](CITATION.cff) or the GitHub **Cite this repository** action:
+
+> Ravikumar, A. S. (2026). *PolyGlot Arcade Tutor* [Computer software]. https://github.com/aartisr/Polyglot-Arcade-Tutor
+
+Built with React, TypeScript, Vite, Monaco Editor, Firebase, TanStack Router, and a lot of curiosity.
 
 <small>By <a href="https://ai-aarti.com/" rel="author">Aarti S Ravikumar</a></small>

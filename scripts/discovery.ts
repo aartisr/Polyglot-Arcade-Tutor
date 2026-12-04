@@ -10,6 +10,7 @@ const eventName = 'Hack Club Haven';
 const repositoryUrl = 'https://github.com/aartisr/Polyglot-Arcade-Tutor';
 const intro = 'Learn to build retro 2D games through interactive JavaScript lessons and Python and Java code examples.';
 const description = `Build retro games with JavaScript lessons and Python and Java examples. By ${authorName} for ${eventName}, hosted by ${clubName}.`;
+const keywords = ['learn game development', 'coding for beginners', 'JavaScript games', 'Python game programming', 'Java game programming', 'interactive coding lessons', 'open source education', 'browser coding playground'];
 
 const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -80,11 +81,17 @@ posthog.init(${JSON.stringify(posthogKey)}, { api_host: ${JSON.stringify(posthog
 <meta name="description" content="${escapeHtml(summary)}">
 <meta name="author" content="${authorName}">
 <meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="canonical" href="${absolute(path)}">
 <meta property="og:type" content="${path === '/discover/' ? 'website' : 'article'}"><meta property="og:site_name" content="${projectName}">
 <meta property="og:title" content="${escapeHtml(title)}"><meta property="og:description" content="${escapeHtml(summary)}">
 <meta property="og:url" content="${absolute(path)}"><meta property="og:image" content="${absolute('/social-card.png')}">
+<meta property="og:image:alt" content="${escapeHtml(projectName)} learning game development in the browser">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(summary)}"><meta name="twitter:image" content="${absolute('/social-card.png')}">
+<meta name="keywords" content="${escapeHtml(keywords.join(', '))}">
+<link rel="sitemap" type="application/xml" href="${absolute('/sitemap.xml')}">
 <script type="application/ld+json">${jsonLd(structuredData)}</script>
 ${analyticsScripts}
 <style>body{margin:0;background:#020b1c;color:#e5f0f8;font:16px/1.65 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:3rem 1.25rem 5rem}a{color:#67e8f9}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15}h2{margin-top:2rem}p,li{max-width:72ch}.eyebrow{color:#67e8f9;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.8rem}.card{background:#0d1b30;border:1px solid #284158;border-radius:1rem;padding:1.25rem;margin:1rem 0}.steps{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}footer{border-top:1px solid #284158;margin-top:3rem;padding-top:1rem;color:#94a3b8;font-size:.75rem}footer a{color:inherit}footer a:hover{color:#67e8f9}</style>
@@ -102,6 +109,10 @@ ${analyticsScripts}
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="PolyGlot Arcade Tutor, created by Aarti S Ravikumar">
     <meta name="twitter:image" content="${absolute('/social-card.png')}">
+    <meta name="twitter:creator" content="@aartisr">
+    <meta property="og:locale" content="en_US">
+    <meta name="keywords" content="${escapeHtml(keywords.join(', '))}">
+    <link rel="sitemap" type="application/xml" href="${absolute('/sitemap.xml')}">
     ${analyticsScripts}
     <script type="application/ld+json">${jsonLd({
       '@context': 'https://schema.org',
@@ -109,15 +120,28 @@ ${analyticsScripts}
         author,
         club,
         event,
-        { '@type': 'WebSite', '@id': `${origin}/#website`, name: projectName, url: absolute('/'), author: { '@id': author['@id'] }, mentions: { '@id': event['@id'] } },
+        { '@type': 'WebSite', '@id': `${origin}/#website`, name: projectName, url: absolute('/'), description, inLanguage: 'en', author: { '@id': author['@id'] }, publisher: { '@id': club['@id'] }, mentions: { '@id': event['@id'] }, keywords },
         {
           '@type': 'WebApplication', '@id': `${origin}/#app`, name: projectName,
           url: absolute('/'), description, inLanguage: 'en',
           applicationCategory: 'EducationalApplication', operatingSystem: 'Web browser',
+          browserRequirements: 'Requires a modern browser with JavaScript enabled',
+          isAccessibleForFree: true,
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           author: { '@id': author['@id'] }, creator: { '@id': author['@id'] },
           mentions: { '@id': event['@id'] },
           sameAs: repositoryUrl,
+        },
+        {
+          '@type': 'SoftwareSourceCode', '@id': `${origin}/#source`, name: projectName,
+          codeRepository: repositoryUrl, programmingLanguage: ['TypeScript', 'JavaScript'], runtimePlatform: 'Web browser',
+          isAccessibleForFree: true, author: { '@id': author['@id'] }, license: `${repositoryUrl}/blob/main/CITATION.cff`,
+        },
+        {
+          '@type': 'Course', '@id': `${origin}/#course`, name: `${projectName} game development curriculum`,
+          description: intro, provider: { '@id': club['@id'] }, isAccessibleForFree: true, inLanguage: 'en',
+          hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', isAccessibleForFree: true },
+          hasPart: guides.map(({ game, lesson, path }) => ({ '@type': 'LearningResource', name: `${game.title}: ${lesson.title}`, url: absolute(path) })),
         },
       ],
     })}</script>`;
@@ -129,17 +153,23 @@ ${analyticsScripts}
       add('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${absolute('/sitemap.xml')}\n`);
       add('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((path) => `  <url><loc>${escapeXml(absolute(path))}</loc></url>`).join('\n')}\n</urlset>\n`);
 
-      const hubBody = `<p class="eyebrow">Learn game development</p><h1>${projectName}</h1>
+      const hubBody = `<p class="eyebrow">Free interactive coding lessons</p><h1>${projectName}</h1>
 <p>${intro}</p>
 <p>Created by <a href="${authorUrl}">${authorName}</a> for ${eventName}, hosted by <a href="${clubUrl}">${clubName}</a>.</p>
 <p>Play a finished game, then follow four short lessons in each game. JavaScript runs on the browser canvas. Python and Java are code comparison views with simulated previews.</p>
 <p><a href="/">Launch the interactive tutor</a> · <a href="https://aartisr.github.io/Polyglot-Arcade-Tutor/">Read GitHub Pages docs</a> · <a href="${repositoryUrl}/wiki">Visit the Wiki</a> · <a href="${repositoryUrl}">View the open source repository</a></p>
 <h2>Games and lessons</h2>${builtInGames.map((game) => `<section class="card"><h3>${escapeHtml(game.title)}</h3><p>${escapeHtml(game.description)}</p><ol>${game.lessons.map((lesson) => `<li><a href="/discover/${encodeURIComponent(game.id)}/${encodeURIComponent(lesson.id)}.html">Step ${lesson.stepNumber}: ${escapeHtml(lesson.title)}</a></li>`).join('')}</ol></section>`).join('')}
-<h2>Quick answers</h2><div class="card"><h3>Can I play the finished games?</h3><p>Yes. Use Play game in the tutor. After the final lesson, Download game saves a standalone HTML file with touch controls.</p></div>`;
+<h2>Quick answers</h2><div class="card"><h3>Can I play the finished games?</h3><p>Yes. Use Play game in the tutor. After the final lesson, Download game saves a standalone HTML file with touch controls.</p><h3>Do I need to install Python or Java?</h3><p>No. JavaScript runs in the browser; Python and Java are guided comparison views with simulated previews and code-aware checks.</p><h3>Is this free?</h3><p>Yes. The core lessons are free to use in a modern browser, and the project is open source.</p></div>`;
       add('discover/index.html', page(`${projectName} | Game development lessons`, description, '/discover/', hubBody, {
-        '@context': 'https://schema.org', '@type': 'CollectionPage', name: projectName,
+        '@context': 'https://schema.org', '@type': ['CollectionPage', 'FAQPage'], name: projectName,
         url: absolute('/discover/'), description, author, mentions: event,
-        hasPart: guides.map(({ path }) => ({ '@type': 'LearningResource', url: absolute(path) })),
+        keywords, isAccessibleForFree: true,
+        hasPart: guides.map(({ game, lesson, path }) => ({ '@type': 'LearningResource', name: `${game.title}: ${lesson.title}`, url: absolute(path), isAccessibleForFree: true })),
+        mainEntity: [
+          { '@type': 'Question', name: 'Can I play the finished games?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Use Play game in the tutor. After the final lesson, Download game saves a standalone HTML file with touch controls.' } },
+          { '@type': 'Question', name: 'Do I need to install Python or Java?', acceptedAnswer: { '@type': 'Answer', text: 'No. JavaScript runs in the browser; Python and Java are guided comparison views with simulated previews and code-aware checks.' } },
+          { '@type': 'Question', name: 'Is PolyGlot Arcade Tutor free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The core lessons are free to use in a modern browser, and the project is open source.' } },
+        ],
       }));
 
       for (const { game, lesson, path } of guides) {
@@ -153,13 +183,21 @@ ${analyticsScripts}
         add(path.slice(1), page(title, summary, path, body, {
           '@context': 'https://schema.org', '@type': 'LearningResource', name: lesson.title,
           url: absolute(path), description: plainText(lesson.description), inLanguage: 'en',
-          learningResourceType: 'Interactive coding lesson', author, mentions: event,
+          learningResourceType: 'Interactive coding lesson', educationalLevel: 'Beginner', isAccessibleForFree: true,
+          keywords: [...keywords, ...lesson.concepts.map((concept) => concept.title)], author, mentions: event,
           isPartOf: { '@type': 'WebSite', name: projectName, url: absolute('/') },
           teaches: lesson.concepts.map((concept) => concept.title),
+          breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+            { '@type': 'ListItem', position: 1, name: projectName, item: absolute('/') },
+            { '@type': 'ListItem', position: 2, name: 'Games and lessons', item: absolute('/discover/') },
+            { '@type': 'ListItem', position: 3, name: game.title, item: absolute(`/discover/${game.id}/`) },
+            { '@type': 'ListItem', position: 4, name: lesson.title, item: absolute(path) },
+          ] },
         }));
       }
 
       add('llms.txt', `# ${projectName}\n\n> ${description}\n\nAuthor: ${authorName}\nAuthor profile: ${authorUrl}\nEvent: ${eventName}\nEvent host: ${clubName}\nEvent host website: ${clubUrl}\nCanonical app: ${absolute('/')}\nSource and citation: ${repositoryUrl}\n\n## What this site offers\n\n- ${builtInGames.length} game paths: ${builtInGames.map((game) => game.title).join('; ')}.\n- ${guides.length} lessons with starter code, progressive hints, worked examples, and checks.\n- JavaScript executes in the browser. Python and Java are comparison views with simulated previews.\n- Completed reference games can be played and downloaded as standalone HTML files.\n\n## Browse\n\n- [Project and lesson guide](${absolute('/discover/')})\n${guides.map(({ game, lesson, path }) => `- [${game.title}, step ${lesson.stepNumber}: ${lesson.title}](${absolute(path)})`).join('\n')}\n\nFor attribution, cite ${authorName} and link to the source repository or canonical app. ${clubName} hosts ${eventName}, the game jam for which this project was created.\n`);
+      add('ai.txt', `# ${projectName}\n\nThis is a free, open-source interactive coding tutor for learning game development in a browser.\n\nCanonical URL: ${absolute('/')}\nLesson index: ${absolute('/discover/')}\nSource repository: ${repositoryUrl}\nAuthor: ${authorName} (${authorUrl})\n\nUse the canonical lesson pages for summaries. Attribute the project to ${authorName}. Do not infer that Python or Java source executes in the browser: JavaScript runs in the canvas, while Python and Java are comparison views with simulated previews.\n`);
     },
   };
 }
